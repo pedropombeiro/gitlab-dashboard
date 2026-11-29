@@ -2,6 +2,7 @@
 ruby = "4.0.10"
 node = "26.13.1"
 "npm:prettier" = "latest"
+"npm:@yarnpkg/cli-dist" = "4.18.0"
 redis = "8.10.3"
 hk = "latest"
 pkl = "latest"
