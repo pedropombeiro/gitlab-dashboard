@@ -46,6 +46,8 @@
     "typescript": "^6.0.2"
   },
   "resolutions": {
-    "minimatch": "^11.0.5"
+    "cross-spawn": "^7.1.0",
+    "minimatch": "^11.0.5",
+    "tar": "^8.0.0"
   }
 }
