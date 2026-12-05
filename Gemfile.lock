@@ -453,7 +453,7 @@ GEM
       actionpack (>= 7.0.0)
       activesupport (>= 7.0.0)
       rack
-    public_suffix (7.0.5)
+    public_suffix (7.1.0)
     puma (8.1.4)
       nio4r (~> 2.0)
     puma_worker_killer (1.0.0)
@@ -528,7 +528,7 @@ GEM
     reline (0.7.0)
       io-console (~> 0.5)
     retries (0.0.5)
-    rexml (3.4.4)
+    rexml (3.4.5)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -666,7 +666,7 @@ GEM
       railties (>= 6.0.0)
     stub_env (1.0.4)
       rspec (>= 2.0, < 4.0)
-    test-prof (1.6.4)
+    test-prof (1.7.0)
       logger
     thor (1.5.0)
     thruster (0.1.28)
@@ -696,7 +696,7 @@ GEM
     web-push (3.1.0)
       jwt (~> 3.0)
       openssl (>= 3.0)
-    webmock (4.0.0)
+    webmock (4.3.0)
       addressable (>= 2.8.0)
       crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
@@ -796,4 +796,4 @@ DEPENDENCIES
   webmock
 
 BUNDLED WITH
-  4.0.24
+  4.1.1
