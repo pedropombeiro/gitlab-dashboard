@@ -48,6 +48,6 @@
   "resolutions": {
     "cross-spawn": "^8.0.0",
     "minimatch": "^11.0.10",
-    "tar": "^8.0.4"
+    "tar": "^8.0.5"
   }
 }
