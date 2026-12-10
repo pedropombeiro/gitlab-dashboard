@@ -5,7 +5,7 @@ node = "26.14.0"
 # Node 26 dropped corepack, so install Yarn via the npm backend (version
 # matches the packageManager field) instead of relying on the corepack shim.
 "npm:@yarnpkg/cli-dist" = "4.19.0"
-redis = "8.12.1"
+redis = "8.12.2"
 hk = "latest"
 pkl = "latest"
 typos = "latest"
