@@ -10,13 +10,13 @@
     "autoprefixer": "^10.7.1",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
-    "chart.js": "^4.6.2",
+    "chart.js": "^4.6.3",
     "chartjs-plugin-datalabels": "^2.2.0",
     "chartjs-plugin-trendline": "^3.3.2",
-    "flag-icons": "^7.6.0",
+    "flag-icons": "^7.7.0",
     "local-time": "^3.0.3",
     "nodemon": "^3.1.14",
-    "sass": "^1.108.2"
+    "sass": "^1.109.0"
   },
   "scripts": {
     "prepare": "[ -n \"$CI\" ] && exit 0 || command -v hk >/dev/null && (hk install 2>/dev/null || git config --local core.hooksPath .hk-hooks) || echo 'Note: hk not found, skipping git hooks. Install mise to enable.'",
@@ -35,19 +35,19 @@
     "@eslint/js": "^10.0.1",
     "@types/bootstrap": "^5.2.11",
     "@types/node": "^26.6.11",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "esbuild": "0.28.2",
     "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "postcss": "8.5.34",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "^6.0.3"
   },
   "resolutions": {
     "cross-spawn": "^8.0.0",
-    "minimatch": "^11.0.10",
-    "tar": "^8.1.0"
+    "minimatch": "^11.0.12",
+    "tar": "^8.1.5"
   }
 }
