@@ -37,6 +37,67 @@ RSpec.describe FetchMergeRequestsService do
     end
   end
 
+  describe "#fill_linked_work_items", :with_cache do
+    let(:service) { described_class.new("author") }
+    let(:gitlab_client) { instance_double(GitlabClient) }
+    let(:linked_work_items) { [OpenStruct.new(linkType: "CLOSES", workItem: OpenStruct.new(iid: "1"))] }
+    let(:updated_at) { "2026-12-18T10:00:00Z" }
+
+    def build_mr(updated_at)
+      OpenStruct.new(
+        iid: "42", sourceBranch: "some-feature", updatedAt: updated_at,
+        project: OpenStruct.new(fullPath: "group/project")
+      )
+    end
+
+    def fill(updated_at = self.updated_at)
+      build_mr(updated_at).tap { |mr| service.send(:fill_linked_work_items, [mr]) }
+    end
+
+    before do
+      allow(GitlabClient).to receive(:new).and_return(gitlab_client)
+      allow(gitlab_client).to receive(:fetch_linked_work_items).and_return(linked_work_items)
+    end
+
+    it "reuses the cached linked work items for an unchanged merge request", :aggregate_failures do
+      fill
+      mr = fill
+
+      expect(gitlab_client).to have_received(:fetch_linked_work_items).with("group/project", "42").once
+      expect(mr.linkedWorkItems.map { |item| item.workItem.iid }).to eq(["1"])
+    end
+
+    it "refetches when the merge request was updated" do
+      fill
+      fill("2026-12-18T11:00:00Z")
+
+      expect(gitlab_client).to have_received(:fetch_linked_work_items).twice
+    end
+
+    it "caches an empty result", :aggregate_failures do
+      allow(gitlab_client).to receive(:fetch_linked_work_items).and_return(nil)
+
+      fill
+      mr = fill
+
+      expect(gitlab_client).to have_received(:fetch_linked_work_items).once
+      expect(mr.linkedWorkItems).to eq([])
+    end
+
+    it "does not cache errors", :aggregate_failures do
+      call_count = 0
+      allow(gitlab_client).to receive(:fetch_linked_work_items) do
+        call_count += 1
+        raise GitlabClient::RateLimitedError.allocate if call_count == 1
+
+        linked_work_items
+      end
+
+      expect { fill }.to raise_error(GitlabClient::RateLimitedError)
+      expect(fill.linkedWorkItems.size).to eq(1)
+    end
+  end
+
   describe "FetchResult" do
     subject(:result) { described_class::FetchResult.new(response: response, freshly_fetched?: freshly_fetched) }
 
