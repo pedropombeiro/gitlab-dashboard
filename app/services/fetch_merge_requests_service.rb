@@ -169,7 +169,10 @@ class FetchMergeRequestsService
     Sync do
       unapproved_mrs.map do |mr|
         request_limiter.async do
-          mr.approvalState = gitlab_client.fetch_approval_state(mr.project.fullPath, mr.iid)
+          mr.approvalState =
+            Rails.cache.fetch(self.class.approval_state_cache_key(mr), expires_in: APPROVAL_STATE_VALIDITY) do
+              gitlab_client.fetch_approval_state(mr.project.fullPath, mr.iid)
+            end
         end
       end.map(&:wait)
     end

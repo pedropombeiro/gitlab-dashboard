@@ -11,6 +11,7 @@ module CacheConcern
   COMPLETED_MONTH_STATS_CACHE_VALIDITY = 1.week
   GROUP_REVIEWERS_CACHE_VALIDITY = 1.hour
   PROJECT_VERSION_VALIDITY = 6.hours
+  APPROVAL_STATE_VALIDITY = 30.minutes
 
   LOCATION_VERSION = "v3"
   MONTHLY_MERGE_REQUEST_STATS_VERSION = "v3"
@@ -39,6 +40,13 @@ module CacheConcern
 
     def project_version_cache_key(project_full_path)
       "#{redis_namespace}/project_version/#{calculate_hash(project_full_path)}"
+    end
+
+    def approval_state_cache_key(merge_request)
+      reviewer_approvals = merge_request.reviewers.nodes.map { |r| "#{r.username}:#{r.mergeRequestInteraction&.approved}" }.sort
+      "#{redis_namespace}/approval_state/#{approval_state_version}/" \
+        "#{calculate_hash(merge_request.project.fullPath, merge_request.iid, merge_request.updatedAt,
+          merge_request.approvalsLeft, *reviewer_approvals)}"
     end
 
     def authored_mr_lists_cache_key(user, type)
@@ -102,6 +110,10 @@ module CacheConcern
 
     def reviewer_info_version
       @reviewer_info_version ||= calculate_hash(GitlabClient::ReviewerQuery)
+    end
+
+    def approval_state_version
+      @approval_state_version ||= calculate_hash(GitlabClient::MergeRequestApprovalStateQuery)
     end
 
     def project_issues_version
