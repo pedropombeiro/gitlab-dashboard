@@ -62,3 +62,6 @@ config/environments/development/ssl/localhost.crt
 
 # hk local developer overrides
 hk.local.pkl
+
+# Redis snapshot from the redis-server in Procfile.dev
+/dump.rdb
