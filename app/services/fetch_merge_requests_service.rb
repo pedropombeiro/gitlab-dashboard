@@ -155,8 +155,10 @@ class FetchMergeRequestsService
     Sync do
       mrs_without_branch_iid.map do |mr|
         request_limiter.async do
-          linked_work_items = gitlab_client.fetch_linked_work_items(mr.project.fullPath, mr.iid)
-          mr.linkedWorkItems = linked_work_items || []
+          mr.linkedWorkItems =
+            Rails.cache.fetch(self.class.linked_work_items_cache_key(mr), expires_in: LINKED_WORK_ITEMS_VALIDITY) do
+              gitlab_client.fetch_linked_work_items(mr.project.fullPath, mr.iid) || []
+            end
         end
       end.map(&:wait)
     end
