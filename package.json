@@ -16,7 +16,7 @@
     "flag-icons": "^7.8.0",
     "local-time": "^3.0.3",
     "nodemon": "^3.1.14",
-    "sass": "^1.109.0"
+    "sass": "^2.1.0"
   },
   "scripts": {
     "prepare": "[ -n \"$CI\" ] && exit 0 || command -v hk >/dev/null && (hk install 2>/dev/null || git config --local core.hooksPath .hk-hooks) || echo 'Note: hk not found, skipping git hooks. Install mise to enable.'",
